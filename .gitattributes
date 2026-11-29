@@ -1,0 +1,2 @@
+# Encrypt every text data file under inputs, including samples and answers.
+inputs/**/*.txt filter=git-crypt diff=git-crypt

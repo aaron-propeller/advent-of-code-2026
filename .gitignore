@@ -1,0 +1,33 @@
+dist
+dist-*
+cabal-dev
+*.o
+*.hi
+*.hie
+*.chi
+*.chs.h
+*.dyn_o
+*.dyn_hi
+.hpc
+.hsenv
+.cabal-sandbox/
+cabal.sandbox.config
+*.prof
+*.aux
+*.hp
+*.eventlog
+.stack-work/
+cabal.project.local
+cabal.project.local~
+.HTF/
+.ghc.environment.*
+debug.log
+
+# Local executables and editor/OS files
+/bin/
+.DS_Store
+
+# Never commit exported git-crypt recovery keys.
+*.key
+/git-crypt-key
+
