@@ -8,11 +8,15 @@ Haskell starter for [Advent of Code 2026](https://adventofcode.com/2026), based 
 
 - GHC 9.4.7 or newer
 - Cabal 3.12 or newer
+- `git-crypt` (on macOS: `brew install git-crypt`)
 - `ghcid` (optional, for auto-reload: `cabal install ghcid`)
 
 ## Quick start
 
 ```sh
+# On a fresh clone, unlock personal inputs with your recovery key first:
+git-crypt unlock ~/.config/git-crypt/advent-of-code-2026.key
+
 cabal update
 cabal build
 
@@ -56,7 +60,7 @@ input directory, then register the module in `aoc2026.cabal` and
 ```text
 aoc                     Shell helper for run/watch/install
 aoc2026.cabal            Cabal executable configuration
-inputs/day01–day12/      git-crypt-encrypted input, sample, and expected .txt files
+inputs/day01–day12/      Sample/expected files and git-crypt-encrypted input.txt
 src/Main.hs             Command-line entry point
 src/AoCDays/             Blank day modules exporting partA and partB
 src/AoCRunner/           CLI, file loading, sample validation, timing, display
