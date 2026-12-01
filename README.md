@@ -60,7 +60,7 @@ input directory, then register the module in `aoc2026.cabal` and
 ```text
 aoc                     Shell helper for run/watch/install
 aoc2026.cabal            Cabal executable configuration
-inputs/day01–day12/      Sample/expected files and git-crypt-encrypted input.txt
+inputs/day01–day12/      git-crypt-encrypted input, sample, and expected .txt files
 src/Main.hs             Command-line entry point
 src/AoCDays/             Blank day modules exporting partA and partB
 src/AoCRunner/           CLI, file loading, sample validation, timing, display
