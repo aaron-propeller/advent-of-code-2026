@@ -1,10 +1,12 @@
 module AoCUtils.AoCList (
     count, safeHead, safeTail,
     chunks, windows, freqMap,
-    iterateUntilStable, uniquePairs
+    iterateUntilStable, uniquePairs,
+    combinations, combos2, combos4
 ) where
 
 import qualified Data.Map as Map
+import Data.List (tails)
 
 -- Common utility functions
 count :: (a -> Bool) -> [a] -> Int
@@ -41,3 +43,26 @@ iterateUntilStable f initial =
 -- Generate all unique pairs from a list, avoiding duplicates (a,b) and (b,a)
 uniquePairs :: Ord a => [a] -> [(a, a)]
 uniquePairs xs = [(a, b) | a <- xs, b <- xs, a /= b, a < b]
+
+combinations :: Int -> [a] -> [[a]]
+combinations 0 _      = [[]]
+combinations _ []     = []
+combinations k (x:xs) = map (x:) (combinations (k - 1) xs) ++ combinations k xs
+
+combos2 :: [a] -> [(a, a)]
+combos2 xs = 
+  [ (x1, x2)
+  | (x1:t1) <- tails xs
+  , (x2:_) <- tails t1
+  ]
+
+
+combos4 :: [a] -> [(a, a, a, a)]
+combos4 xs = 
+  [ (x1, x2, x3, x4)
+  | (x1:t1) <- tails xs
+  , (x2:t2) <- tails t1
+  , (x3:t3) <- tails t2
+  , (x4:_ ) <- tails t3
+  ]
+
