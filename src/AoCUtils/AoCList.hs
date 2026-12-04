@@ -2,7 +2,8 @@ module AoCUtils.AoCList (
     count, safeHead, safeTail,
     chunks, windows, freqMap,
     iterateUntilStable, uniquePairs,
-    combinations, combos2, combos4
+    combinations, combos2, combos4,
+    padTo,
 ) where
 
 import qualified Data.Map as Map
@@ -28,6 +29,10 @@ chunks n xs = take n xs : chunks n (drop n xs)
 windows :: Int -> [a] -> [[a]]
 windows n xs = map (take n) (take (length xs - n + 1) (iterate tail xs))
 
+padTo :: Int -> a -> [a] -> [a]
+padTo n filler xs = xs ++ replicate pad filler
+  where
+    pad = (n - length xs `mod` n) `mod` n
 
 -- Create frequency map from list
 freqMap :: Ord a => [a] -> Map.Map a Int
