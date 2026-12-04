@@ -3,11 +3,12 @@ module AoCUtils.AoCList (
     chunks, windows, freqMap,
     iterateUntilStable, uniquePairs,
     combinations, combos2, combos4,
-    padTo,
+    padTo, zipMerge, mergeAll,
 ) where
 
 import qualified Data.Map as Map
 import Data.List (tails)
+import Control.Monad (foldM, zipWithM)
 
 -- Common utility functions
 count :: (a -> Bool) -> [a] -> Int
@@ -33,6 +34,19 @@ padTo :: Int -> a -> [a] -> [a]
 padTo n filler xs = xs ++ replicate pad filler
   where
     pad = (n - length xs `mod` n) `mod` n
+
+
+-- Point-wise combine two lists with a partial op.
+-- Fails (Nothing) on length mismatch or when the op returns Nothing.
+zipMerge :: (a -> a -> Maybe a) -> [a] -> [a] -> Maybe [a]
+zipMerge f a b
+ | length a == length b = zipWithM f a b
+ | otherwise            = Nothing
+
+-- Fold 'zipMerge' over a non-empty list of lists.
+mergeAll :: (a -> a -> Maybe a) -> [[a]] -> Maybe [a]
+mergeAll _ []     = Nothing
+mergeAll f (x:xs) = foldM (zipMerge f) x xs
 
 -- Create frequency map from list
 freqMap :: Ord a => [a] -> Map.Map a Int
