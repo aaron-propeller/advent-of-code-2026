@@ -4,6 +4,15 @@ import Data.Maybe (mapMaybe)
 import Text.Read (readMaybe)
 import Text.Regex.Posix (AllTextMatches(getAllTextMatches), (=~))
 
+-- | Capture groups from the first match of a POSIX regex (pattern first).
+-- Returns [] when there is no match or the pattern has no capture groups.
+-- The pattern must be a valid regex.
+captures :: String -> String -> [String]
+captures regex input =
+  let (_, _, _, groups) =
+        input =~ regex :: (String, String, String, [String])
+  in groups
+
 -- Common parsing utilities
 parseNumbers :: String -> [Int]
 parseNumbers = mapMaybe readMaybe . words

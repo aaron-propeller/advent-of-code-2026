@@ -1,12 +1,13 @@
 module AoCUtils.AoCList (
     count, safeHead, safeTail,
     chunks, windows, freqMap,
-    iterateUntilStable, uniquePairs,
+    iterateUntilStable, unique, uniquePairs,
     combinations, combos2, combos4,
     padTo, zipMerge, mergeAll,
 ) where
 
 import qualified Data.Map as Map
+import qualified Data.Set as Set
 import Data.List (tails)
 import Control.Monad (foldM, zipWithM)
 
@@ -58,6 +59,10 @@ iterateUntilStable f initial =
   let states = iterate f initial
       pairs = zip states (tail states)
   in fst . head $ dropWhile (uncurry (/=)) pairs
+
+-- Remove duplicates, returning values in ascending order.
+unique :: Ord a => [a] -> [a]
+unique = Set.toList . Set.fromList
 
 -- Generate all unique pairs from a list, avoiding duplicates (a,b) and (b,a)
 uniquePairs :: Ord a => [a] -> [(a, a)]
